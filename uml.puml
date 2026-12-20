@@ -1,0 +1,502 @@
+@startuml
+class logic.base.Panel {
+# ImageView panelView
+# double x
+# double y
+# double height
+# double width
+# boolean canDrag
+# boolean visible
+# boolean hover
+# Thread hoverThread
+# ArrayList<Puzzle> puzzles
+# IntegerProperty stage
++ <<Create>> Panel(String,String,double,double)
++ <<Create>> Panel(String,String)
++ void makeImage(Pane)
++ void checkCollision(Unit)
++ boolean intersect(Node)
++ void interact(Pane,Player)
++ void setupPanelMovement(Node)
++ void hover()
++ void addPuzzle(Puzzle)
++ void nextStage()
++ double getWidth()
++ double getHeight()
++ boolean canDrag()
++ boolean Hover()
++ boolean isVisible()
++ ImageView getPanelView()
++ Puzzle getPuzzle()
++ ArrayList<Puzzle> getPuzzles()
++ double getX()
++ double getY()
++ int getStage()
++ void setWidth(double)
++ void setHeight(double)
++ void setX(double)
++ void setY(double)
++ void setCanDrag(boolean)
++ void setHover(boolean)
++ void setVisibleAll(Node,boolean)
++ void setIsVisible(boolean)
++ void setPanelView(ImageView)
++ void setPuzzles(ArrayList<Puzzle>)
++ void setStage(int)
++ IntegerProperty stageProperty()
+}
+
+
+class controller.PauseMenuController {
+- StackPane root
+- VBox tab
+- ArrayList<StackPane> Buttons
+- Font GAME_FONT
++ void initialize()
+}
+
+
+interface logic.interfaces.Interactable {
+~ {static} CopyOnWriteArrayList<Interactable> interactable
+~ void interact(Pane,Player)
+~ boolean intersect(Node)
+}
+
+
+class logic.base.Unit {
+# double x
+# double y
+# DoubleProperty hp
+# double gravity
+# double jumpPower
+# double speed
+# double dx
+# double dy
+# ImageView unitView
+# boolean canMoveUp
+# boolean canMoveDown
+# boolean canMoveLeft
+# boolean canMoveRight
+# boolean moveUp
+# boolean moveDown
+# boolean moveLeft
+# boolean moveRight
+# boolean jump
++ <<Create>> Unit(String,double,double,double,String)
++ void makeImage(Pane)
++ void add(Pane)
++ void checkCollision(Unit)
++ void andCanMoveUp(boolean)
++ void andCanMoveDown(boolean)
++ void andCanMoveLeft(boolean)
++ void andCanMoveRight(boolean)
++ double getX()
++ double getY()
++ double getHp()
++ double getGravity()
++ double getJumpPower()
++ double getDx()
++ double getDy()
++ boolean canMoveDown()
++ boolean canMoveUp()
++ boolean canMoveLeft()
++ boolean canMoveRight()
++ ImageView getUnitView()
++ double getSpeed()
++ void setHp(double)
++ void setGravity(double)
++ void setX(double)
++ void setY(double)
++ void setDx(double)
++ void setDy(double)
++ void setJumpPower(double)
++ void setSpeed(double)
++ void setCanMoveUp(boolean)
++ void setCanMoveDown(boolean)
++ void setCanMoveLeft(boolean)
++ void setCanMoveRight(boolean)
++ void setUnitView(ImageView)
++ DoubleProperty hpProperty()
+}
+
+
+class logic.apps.OpenableApp {
+# Panel panel
+# boolean isMakeImage
+# boolean isIntersect
++ <<Create>> OpenableApp(Pane,String,String,String,int,int)
++ void showEffect(boolean)
++ void changePanel(StackPane,Panel)
++ void checkCollision(Unit)
++ void makeImage(Pane)
++ void interact(Pane,Player)
++ boolean isIntersect()
++ boolean isMakeImage()
++ Panel getPanel()
++ void setIntersect(boolean)
++ void setMakeImage(boolean)
++ void setPanel(Panel)
+}
+
+
+class logic.player.Player {
+- ArrayList<Item> itemsList
+- IntegerProperty glitch
+- PlayerAction action
+- boolean interact
+- ImageView popup
+- AnimationTimer timer
+- Timeline floatAnimation
+- Image RUN_LEFT
+- Image RUN_RIGHT
+- Image IDLE_LEFT
+- Image IDLE_RIGHT
+- Image IDLE_FRONT
+- Image FALL_LEFT
+- Image FALL_RIGHT
+- Image ARROW_UP
+- Image ARROW_DOWN
+- Image ARROW_LEFT
+- Image ARROW_RIGHT
+- Image POPUP_INTERSECT
+- Image POPUP_SURPRISED
+- Image POPUP_SUCCESS
+- Image POPUP_FAIL
+- Image POPUP_LOCK
+- ArrayList<PlayerAction> arrow
++ <<Create>> Player(Pane,double,double)
++ void makeImage(Pane)
++ void setupMovement(Node)
++ void setUpFloating(Node)
++ void movePlayer()
++ void showAction()
++ void clearAction()
++ ArrayList<Item> getItemsList()
++ int getGlitch()
++ PlayerAction getAction()
++ boolean isInteract()
++ AnimationTimer getTimer()
++ void setItemsList(ArrayList<Item>)
++ void setGlitch(int)
++ void setAction(PlayerAction)
++ void setInteract(boolean)
++ void setTimer(AnimationTimer)
++ IntegerProperty glitchProperty()
+}
+
+
+class controller.GameController {
+- {static} GameController ourInstance
++ ArrayList<Entity> entities
++ CopyOnWriteArrayList<Interactable> interactable
++ ArrayList<Entity> toAdd
++ ArrayList<Entity> toRemove
++ App[][] apps
++ {static} GameController getInstance()
++ void checkCollision(StackPane,ArrayList<Entity>,Unit)
++ void checkCollision(Node,Unit)
+- Bounds createSweptBounds(Bounds,double,double)
++ void checkBounds(double,double,Unit)
++ void checkInteractable(Pane,Player)
++ void addEntity(Entity)
++ void addEntity(Entity)
++ void removeEntity(Pane,Entity)
++ OpenableApp getOpenable(int,int)
++ void changePanel(StackPane,OpenableApp,Panel)
++ Item findItem(String)
++ void clearEntity(Player)
++ void startLoop(Player)
++ void stopLoop(Player)
+}
+
+
+enum logic.player.PlayerAction {
++  NULL
++  ARROW_UP
++  ARROW_DOWN
++  ARROW_LEFT
++  ARROW_RIGHT
++  SURPRISED
++  SUCCESS
++  FAIL
++  LOCK
++  INTERACTABLE
+~ int priority
+~ <<Create>> PlayerAction(int)
+}
+
+
+class logic.base.App {
+# int col
+# int row
++ {static} App[][] apps
++ <<Create>> App(Pane,String,String,int,int)
++ void makeImage(Pane)
++ void add(GridPane)
++ void checkCollision(Unit)
++ int getCol()
++ int getRow()
++ void setCol(int)
++ void setRow(int)
+}
+
+
+class controller.MapController {
+- StackPane root
+- GridPane screen
+- StackPane toolbarParent
+- HBox rightBox
+- HBox leftBox
+- GameController controller
+~ {static} AnimationTimer gameLoop
+~ {static} Player player
+- StackPane pauseMenu
+- ScrollPane shopMenu
+- boolean isShopOpen
+- double zoomFactor
+- Font GAME_FONT
+- Font GAME_FONT_SMALL
+- InnerShadow inner
++ void initialize()
++ void update()
++ void initialToolbar(Text,Text)
++ void initializeShop(Shop)
++ void initializeZoom()
++ void openShop()
++ Font getGAMEFONT_SMALL()
+}
+
+
+class application.Main {
++ {static} MediaPlayer mediaPlayer
+- {static} SaveData saveData
++ void start(Stage)
++ {static} void addMusic(String)
++ {static} void addSoundEffect(String)
++ {static} SaveData getSaveData()
++ {static} void save()
++ {static} void load()
++ {static} void main(String[])
+}
+
+
+class logic.Portal {
+- BooleanProperty isInteract
+- double x
+- double y
++ <<Create>> Portal(double,double)
++ void makeImage(Pane)
++ void checkCollision(Unit)
++ void interact(Pane,Player)
++ double getX()
++ double getY()
++ boolean getInteract()
++ void setInteract(boolean)
++ void setX(double)
++ void setY(double)
++ BooleanProperty interactProperty()
+}
+
+
+class logic.base.Item {
+# double x
+# double y
+# BooleanProperty isCollect
++ {static} ArrayList<Item> items
++ <<Create>> Item(String,String,double,double)
++ void makeImage(Pane)
++ void checkCollision(Unit)
++ void interact(Pane,Player)
++ void setUpFloating(Node)
++ double getX()
++ double getY()
++ boolean isCollect()
++ void setX(double)
++ void setY(double)
++ void setCollect(boolean)
++ BooleanProperty isCollectProperty()
+}
+
+
+class controller.LoadSaveMenuController {
+- Font GAME_FONT
+- StackPane root
+- VBox tab
++ void initialize()
+}
+
+
+class controller.MainMenuController {
+~ StackPane mainRoot
+~ VBox menu
+- ArrayList<StackPane> nodes
+- Font GAME_FONT
+- Timeline floatAnimation
++ void initialize()
++ void setUpFloating(Text)
+}
+
+
+class logic.maps.Map00 {
++ ArrayList<Entity> entities
++ App[][] apps
++ CopyOnWriteArrayList<Interactable> interactable
++ Player player
++ Shop shop
++ GameController controller
++ <<Create>> Map00(StackPane,GridPane,Player,GameController)
++ void initializeMap(StackPane,GridPane)
++ void initializeShop(StackPane,GridPane)
+}
+
+
+class logic.SaveData {
++ String name
++ int level
++ int maxLevel
++ <<Create>> SaveData(String,int)
+}
+
+
+class logic.base.Puzzle {
+- Item itemToUnlock
+- int difficulty
+- boolean hesStep
+- BooleanProperty solved
+- PlayerAction pressed
+- int passed
+- boolean isSolving
+- PlayerAction random
+- boolean keyHeld
+~ EventHandler<KeyEvent> handler
+~ EventHandler<KeyEvent> releaseHandler
++ <<Create>> Puzzle(Item,int,Node)
++ void solve(Node,Player)
++ void solveEvent(Node,Player)
++ void randomAction()
++ void failed(Player)
++ void success(Player)
++ boolean hesStep()
++ boolean isSolved()
++ double getDifficulty()
++ Item getItemToUnlock()
++ PlayerAction getPressed()
++ boolean isSolving()
++ void setHesStep(boolean)
++ void setSolved(boolean)
++ void setDifficulty(int)
++ void setPressed(PlayerAction)
++ void setItemToUnlock(Item)
++ void setSolving(boolean)
++ BooleanProperty solvedProperty()
+}
+
+
+class logic.Glitch {
++ <<Create>> Glitch(double,double)
++ void checkCollision(Unit)
+}
+
+class logic.GameSetting {
+- {static} GameSetting instance
+- int volume
+- boolean fullscreen
+- String language
+- int difficulty
+- <<Create>> GameSetting()
++ {static} GameSetting getInstance()
++ int getVolume()
++ void setVolume(int)
++ boolean isFullscreen()
++ void setFullscreen(boolean)
++ String getLanguage()
++ void setLanguage(String)
++ int getDifficulty()
++ void setDifficulty(int)
+}
+
+
+class logic.Shop {
+- Object[][] lists
+- ArrayList<StackPane> itemList
+- IntegerProperty order
++ <<Create>> Shop(Object[][])
++ void buy(Player)
++ void unlock()
++ Object[][] getLists()
++ ArrayList<StackPane> getItemList()
++ int getOrder()
++ void setLists(Object[][])
++ void setItemList(ArrayList<StackPane>)
++ void setOrder(int)
++ IntegerProperty orderProperty()
+}
+
+
+class logic.apps.ExecutableApp {
+- BooleanProperty isOpen
+# boolean isIntersect
++ <<Create>> ExecutableApp(Pane,String,String,int,int)
++ void interact(Pane,Player)
++ boolean isOpen()
++ void setIsOpen(boolean)
++ BooleanProperty isOpenProperty()
+}
+
+
+abstract class logic.base.Entity {
+# String name
+# Rectangle hitbox
+# String appearance
+# StackPane group
++ {static} ArrayList<Entity> entities
++ <<Create>> Entity(String,String)
++ <<Create>> Entity(String,String,double,double)
++ boolean intersect(Node)
++ {abstract}void makeImage(Pane)
++ {abstract}void checkCollision(Unit)
++ Bounds createSweptBounds(Bounds,double,double)
++ String getName()
++ Rectangle getHitbox()
++ String getAppearance()
++ StackPane getGroup()
++ void setName(String)
++ void setHitbox(Rectangle)
++ void setAppearance(String)
++ void setGroup(StackPane)
+}
+
+
+class logic.maps.Map01 {
++ ArrayList<Entity> entities
++ App[][] apps
++ CopyOnWriteArrayList<Interactable> interactable
++ Player player
++ Portal portal
++ Shop shop
++ GameController controller
++ <<Create>> Map01(StackPane,GridPane,Player,GameController)
++ void initializeMap(StackPane,GridPane)
++ void initializeShop(StackPane,GridPane)
+}
+
+
+
+
+logic.interfaces.Interactable <|.. logic.base.Panel
+logic.base.Entity <|-- logic.base.Panel
+logic.base.Entity <|-- logic.base.Unit
+logic.interfaces.Interactable <|.. logic.apps.OpenableApp
+logic.base.App <|-- logic.apps.OpenableApp
+logic.base.Unit <|-- logic.player.Player
+logic.base.Entity <|-- logic.base.App
+javafx.application.Application <|-- application.Main
+logic.interfaces.Interactable <|.. logic.Portal
+logic.base.Entity <|-- logic.Portal
+logic.interfaces.Interactable <|.. logic.base.Item
+logic.base.Entity <|-- logic.base.Item
+logic.Serializable <|.. logic.SaveData
+logic.base.Item <|-- logic.Glitch
+logic.interfaces.Interactable <|.. logic.apps.ExecutableApp
+logic.apps.OpenableApp <|-- logic.apps.ExecutableApp
+@enduml
