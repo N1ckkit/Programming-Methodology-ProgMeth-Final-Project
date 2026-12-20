@@ -13,9 +13,9 @@ programming, and GUI design in Java.
 
 ## Screenshots
 
-![Main title Screenshot](screenshot\Screenshot 2026-12-20 192943.png)
-![Level 0 Screenshot](screenshot\Screenshot 2026-12-20 193122.png)
-![Level 1 Screenshot](screenshot\Screenshot 2026-12-20 193223.png)
+![Main title Screenshot](https://github.com/N1ckkit/Programming-Methodology-ProgMeth-Final-Project/blob/main/screenshot/Screenshot%202026-12-20%20192943.png)
+![Level 0 Screenshot](https://github.com/N1ckkit/Programming-Methodology-ProgMeth-Final-Project/blob/main/screenshot/Screenshot%202026-12-20%20193122.png)
+![Level 1 Screenshot](https://github.com/N1ckkit/Programming-Methodology-ProgMeth-Final-Project/blob/main/screenshot/Screenshot%202026-12-20%20193223.png)
 
 ## Documentation
 
